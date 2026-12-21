@@ -165,8 +165,6 @@ class DomAndI18nTests(unittest.TestCase):
             'opt-lang-desc',
             'opt-lang-auto',
             'opt-lang-auto-desc',
-            'opt-lang-ru-desc',
-            'opt-lang-en-desc',
             'opt-sync-title',
             'opt-sync-desc',
             'opt-support-title',

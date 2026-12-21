@@ -13,15 +13,13 @@
       docTitle: "Настройки — YouTube Thumbnail Saturation",
       langTitle: "Язык интерфейса",
       langDesc: "Выберите язык для всплывающего окна и параметров расширения.",
-      langAuto: "Системный (Авто)",
+      langAuto: "Авто",
       langAutoDesc: "Как в браузере",
-      langRuDesc: "Русский",
-      langEnDesc: "Английский",
       syncTitle: "Синхронизация",
       syncDesc: "Настройки сохраняются в профиле и синхронизируются через аккаунт браузера.",
       supportTitle: "Поддержать проект",
       supportDesc: "Если вам нравится расширение, вы можете поддержать автора любой суммой.",
-      supportBtn: "Страница донатов (Карты, СБП, Криптовалюта) →",
+      supportBtn: "Способы поддержки",
       saved: "Сохранено",
       savedLocal: "Сохранено локально; синхронизация недоступна",
       saveFailed: "Не удалось сохранить настройки"
@@ -31,15 +29,13 @@
       docTitle: "Settings — YouTube Thumbnail Saturation",
       langTitle: "Interface language",
       langDesc: "Choose language for popup window and extension settings.",
-      langAuto: "System (auto)",
+      langAuto: "Auto",
       langAutoDesc: "Follow browser",
-      langRuDesc: "Russian",
-      langEnDesc: "English",
       syncTitle: "Cloud synchronization",
       syncDesc: "Settings are stored in your profile and synced across devices via browser account.",
       supportTitle: "Support project",
       supportDesc: "If you enjoy this extension, consider supporting the developer with a tip.",
-      supportBtn: "Donation page (Cards, Crypto, DonationAlerts) →",
+      supportBtn: "Donation options",
       saved: "Saved",
       savedLocal: "Saved locally; sync unavailable",
       saveFailed: "Could not save settings"
@@ -52,8 +48,6 @@
   const langDescEl = document.getElementById('opt-lang-desc');
   const langAutoEl = document.getElementById('opt-lang-auto');
   const langAutoDescEl = document.getElementById('opt-lang-auto-desc');
-  const langRuDescEl = document.getElementById('opt-lang-ru-desc');
-  const langEnDescEl = document.getElementById('opt-lang-en-desc');
   const syncTitleEl = document.getElementById('opt-sync-title');
   const syncDescEl = document.getElementById('opt-sync-desc');
   const supportTitleEl = document.getElementById('opt-support-title');
@@ -77,8 +71,6 @@
     if (langDescEl) langDescEl.textContent = strings.langDesc;
     if (langAutoEl) langAutoEl.textContent = strings.langAuto;
     if (langAutoDescEl) langAutoDescEl.textContent = strings.langAutoDesc;
-    if (langRuDescEl) langRuDescEl.textContent = strings.langRuDesc;
-    if (langEnDescEl) langEnDescEl.textContent = strings.langEnDesc;
     if (syncTitleEl) syncTitleEl.textContent = strings.syncTitle;
     if (syncDescEl) syncDescEl.textContent = strings.syncDesc;
     if (supportTitleEl) supportTitleEl.textContent = strings.supportTitle;

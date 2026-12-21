@@ -15,24 +15,18 @@
       id: 'usdt-trc20',
       name: 'USDT & TRON',
       network: 'TRC-20 / TRX',
-      badge: 'TRC-20 & TRX',
-      badgeClass: 'badge-trc20',
       address: 'TQpJpN5HtgiJdZJ6BUKzbaiVv1naM6avgh'
     },
     {
       id: 'usdt-erc20',
       name: 'USDT & Ethereum',
       network: 'ERC-20 / ETH',
-      badge: 'ERC-20 & ETH',
-      badgeClass: 'badge-erc20',
       address: '0x1ff96669F6a64a5e7F33252Daae087aF3846594c'
     },
     {
       id: 'gram-ton',
       name: 'GRAM',
       network: 'The Open Network (ex. TON)',
-      badge: 'GRAM (ex. TON)',
-      badgeClass: 'badge-ton',
       address: 'UQCXacS9QlFqQxvreTWErDs-bY-V8c6aCj3TkI6rVy4blZ3C'
     }
   ];
@@ -41,30 +35,30 @@
     ru: {
       pageTitle: "Поддержать проект — YouTube Thumbnail Desaturator",
       headerTitle: "Поддержать разработку",
-      intro: "Расширение является бесплатным и с открытым исходным кодом. Если оно делает просмотр YouTube комфортнее и помогает снизить визуальный шум, вы можете поддержать автора любой суммой:",
+      intro: "Расширение бесплатно и имеет открытый исходный код. Если приглушённые обложки YouTube помогают вам, поддержите разработку любой суммой.",
       sectionFiat: "Банковские карты и СБП",
       daMethods: "Банковские карты (МИР, Visa, Mastercard), СБП, ЮMoney",
-      daBtn: "Перейти к донату →",
+      daBtn: "Поддержать →",
       sectionCrypto: "Криптовалюта",
-      cryptoSub: "Прямой перевод; возможны комиссии сети и сервиса отправки",
+      cryptoSub: "При прямом переводе возможны комиссии сети и сервиса отправки",
       copyBtn: "Копировать",
-      copiedBtn: "Скопировано! ✓",
+      copiedBtn: "Скопировано",
       copyFailed: "Не удалось скопировать",
-      footerNote: "Спасибо за поддержку свободного программного обеспечения!"
+      footerNote: "Спасибо за поддержку свободного программного обеспечения"
     },
     en: {
       pageTitle: "Support project — YouTube Thumbnail Desaturator",
       headerTitle: "Support development",
-      intro: "This extension is 100% free and open-source. If it makes your YouTube experience calmer and reduces visual clickbait fatigue, feel free to support the developer with a tip:",
+      intro: "The extension is free and open source. If muted YouTube thumbnails help you, you can support development with a donation.",
       sectionFiat: "Bank cards & online payments",
       daMethods: "Cards (Visa, Mastercard, Mir), Fast Payments, ЮMoney",
-      daBtn: "Proceed to donation →",
+      daBtn: "Donate →",
       sectionCrypto: "Cryptocurrency",
-      cryptoSub: "Direct transfer; network and sending-service fees may apply",
+      cryptoSub: "Network and sending service fees may apply to direct transfers",
       copyBtn: "Copy",
-      copiedBtn: "Copied! ✓",
+      copiedBtn: "Copied",
       copyFailed: "Copy failed",
-      footerNote: "Thank you for supporting open-source software!"
+      footerNote: "Thank you for supporting open-source software"
     }
   };
 
@@ -173,14 +167,14 @@
 
       const name = document.createElement('span');
       name.className = 'wallet-name';
-      name.textContent = `${wallet.name} (${wallet.network})`;
+      name.textContent = wallet.name;
 
-      const badge = document.createElement('span');
-      badge.className = `wallet-badge ${wallet.badgeClass || ''}`;
-      badge.textContent = wallet.badge;
+      const network = document.createElement('span');
+      network.className = 'wallet-network';
+      network.textContent = wallet.network;
 
       header.appendChild(name);
-      header.appendChild(badge);
+      header.appendChild(network);
 
       const addr = document.createElement('div');
       addr.className = 'wallet-address';
