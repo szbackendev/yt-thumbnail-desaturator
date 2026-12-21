@@ -22,8 +22,8 @@ function element(value = '') {
     },
     setAttribute: (key, val) => { attrs[key] = String(val); },
     getAttribute: (key) => attrs[key],
-    addEventListener: (key, fn) => { listeners[key] = fn; },
-    dispatch(key) { listeners[key]?.(); },
+    addEventListener: (key, fn) => { (listeners[key] ??= []).push(fn); },
+    dispatch(key, event = {}) { listeners[key]?.forEach((fn) => fn(event)); },
     appendChild(child) { this.children.push(child); },
     removeChild(child) { this.children = this.children.filter((item) => item !== child); },
     replaceChildren(...children) { this.children = children; },
@@ -43,6 +43,10 @@ function harness(script, { kind = 'promise', sync = {}, local = {}, failure,
   const presets = [0, 25, 50, 75, 100].map((val) => {
     const btn = element(); btn.setAttribute('data-val', val); return btn;
   });
+  ids.set('preset-min-btn', presets[0]);
+  ids.set('preset-max-btn', presets[4]);
+  get('preset-min-hint').hidden = true;
+  get('preset-max-hint').hidden = true;
   const radios = ['auto', 'ru', 'en'].map(element);
   const html = element();
   const observers = [];
@@ -120,7 +124,8 @@ function harness(script, { kind = 'promise', sync = {}, local = {}, failure,
     document, window: { addEventListener() {}, open() {} },
     navigator: { language: 'en-US', clipboard },
     console: { warn: (...args) => warnings.push(args) },
-    setTimeout: (fn) => { timers.push(fn); return timers.length; }, clearTimeout() {},
+    setTimeout: (fn) => { timers.push(fn); return timers.length; },
+    clearTimeout(id) { delete timers[id - 1]; },
     MutationObserver: class {
       constructor(callback) { this.callback = callback; observers.push(this); }
       observe(target, options) { assert.equal(target, document); assert.deepEqual(options.childList, true); }
@@ -227,6 +232,33 @@ test('popup accessible labels follow language and preset state', async () => {
   assert.equal(h.get('enabled-toggle').getAttribute('aria-label'), 'Enable or disable');
   assert.equal(h.get('saturation-num').getAttribute('aria-label'), 'Saturation percentage');
   assert.equal(h.presets[1].getAttribute('aria-pressed'), 'true');
+});
+
+test('popup endpoint hints wait for hover and cancel on exit or selection', async () => {
+  const h = harness('popup/popup.js', { sync: { language: 'ru' } });
+  await flush();
+  const anchor = h.get('preset-min');
+  const tip = h.get('preset-min-hint');
+  assert.equal(tip.textContent, '0% · Ч/Б');
+  assert.equal(h.get('preset-max-hint').textContent, '100% · Исходный цвет');
+
+  anchor.dispatch('pointerenter', { pointerType: 'mouse' });
+  assert.equal(tip.hidden, true);
+  anchor.dispatch('pointerleave');
+  h.timers.forEach((fn) => fn());
+  assert.equal(tip.hidden, true);
+
+  anchor.dispatch('pointerenter', { pointerType: 'mouse' });
+  h.presets[0].dispatch('click');
+  h.timers.forEach((fn) => fn());
+  assert.equal(tip.hidden, true);
+  assert.equal(h.get('saturation-slider').value, 0);
+
+  anchor.dispatch('pointerenter', { pointerType: 'mouse' });
+  h.timers.forEach((fn) => fn());
+  assert.equal(tip.hidden, false);
+  h.presets[0].dispatch('click');
+  assert.equal(tip.hidden, true);
 });
 
 test('failed clipboard copy must not report success', async () => {

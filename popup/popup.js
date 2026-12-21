@@ -16,6 +16,15 @@
   const optionsEl = document.getElementById('options');
   const presetButtons = document.querySelectorAll('.preset-btn');
   const presetGroup = document.querySelector('.preset-group');
+  const presetHints = [
+    { anchor: document.getElementById('preset-min'), button: document.getElementById('preset-min-btn'),
+      tip: document.getElementById('preset-min-hint'), textKey: 'presetMinHint' },
+    { anchor: document.getElementById('preset-max'), button: document.getElementById('preset-max-btn'),
+      tip: document.getElementById('preset-max-hint'), textKey: 'presetMaxHint' }
+  ];
+  const PRESET_HINT_DELAY_MS = 850;
+  let activeHint;
+  let hintTimer;
 
   const I18N = {
     ru: {
@@ -24,7 +33,8 @@
       saturationAria: "Процент насыщенности",
       optionsTitle: "Параметры",
       labelThumbnails: "Обложки видео",
-      presetBw: "Ч/Б",
+      presetMinHint: "0% · Ч/Б",
+      presetMaxHint: "100% · Исходный цвет",
       presetAria: "Быстрые пресеты",
       applyShorts: "Применять к Shorts",
       hoverRestore: "Цвет при наведении",
@@ -36,7 +46,8 @@
       saturationAria: "Saturation percentage",
       optionsTitle: "Settings",
       labelThumbnails: "Video thumbnails",
-      presetBw: "B&W",
+      presetMinHint: "0% · Black and white",
+      presetMaxHint: "100% · Original color",
       presetAria: "Quick presets",
       applyShorts: "Apply to Shorts",
       hoverRestore: "Restore color on hover",
@@ -47,7 +58,6 @@
   const txtTitle = document.getElementById('txt-title');
   const txtSwitchLabel = document.getElementById('txt-switch-label');
   const txtLabelThumbnails = document.getElementById('txt-label-thumbnails');
-  const txtPresetBw = document.getElementById('txt-preset-bw');
   const txtOptShorts = document.getElementById('txt-opt-shorts');
   const txtOptHover = document.getElementById('txt-opt-hover');
   const btnOptions = document.getElementById('btn-options');
@@ -69,7 +79,9 @@
     if (txtTitle) txtTitle.textContent = strings.title;
     if (txtSwitchLabel) txtSwitchLabel.title = strings.toggleTitle;
     if (txtLabelThumbnails) txtLabelThumbnails.textContent = strings.labelThumbnails;
-    if (txtPresetBw) txtPresetBw.textContent = strings.presetBw;
+    for (const { tip, textKey } of presetHints) {
+      tip.textContent = strings[textKey];
+    }
     if (txtOptShorts) txtOptShorts.textContent = strings.applyShorts;
     if (txtOptHover) txtOptHover.textContent = strings.hoverRestore;
     if (btnOptions) {
@@ -80,6 +92,40 @@
     if (txtDonate) txtDonate.textContent = strings.donate;
     if (btnDonate) btnDonate.title = strings.donate;
   }
+
+  function dismissPresetHint(hint = activeHint) {
+    if (!hint || hint !== activeHint) return;
+    clearTimeout(hintTimer);
+    hint.tip.hidden = true;
+    activeHint = undefined;
+  }
+
+  function schedulePresetHint(hint) {
+    if (hint.button.disabled || hint === activeHint) return;
+    dismissPresetHint();
+    activeHint = hint;
+    hintTimer = setTimeout(() => { hint.tip.hidden = false; }, PRESET_HINT_DELAY_MS);
+  }
+
+  for (const hint of presetHints) {
+    const { anchor, button } = hint;
+    anchor.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') schedulePresetHint(hint);
+    });
+    anchor.addEventListener('pointerleave', () => dismissPresetHint(hint));
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible')) schedulePresetHint(hint);
+    });
+    button.addEventListener('blur', () => dismissPresetHint(hint));
+    button.addEventListener('pointerdown', () => dismissPresetHint(hint));
+    button.addEventListener('click', () => dismissPresetHint(hint));
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !activeHint) return;
+    if (!activeHint.tip.hidden) event.preventDefault();
+    dismissPresetHint();
+  });
 
   const DEFAULT_SETTINGS = settingsApi.defaults;
 
@@ -99,6 +145,7 @@
       if (controlsEl) controlsEl.classList.remove('disabled-state');
       if (optionsEl) optionsEl.classList.remove('disabled-state');
     } else {
+      dismissPresetHint();
       if (controlsEl) controlsEl.classList.add('disabled-state');
       if (optionsEl) optionsEl.classList.add('disabled-state');
     }
