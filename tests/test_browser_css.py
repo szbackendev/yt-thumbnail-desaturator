@@ -62,7 +62,17 @@ class BrowserCssTests(unittest.TestCase):
           <ytd-thumbnail><img id="normal"></ytd-thumbnail>
           <ytd-reel-item-renderer><yt-image><img id="short"></yt-image></ytd-reel-item-renderer>
           <ytm-shorts-lockup-view-model-v2 data-test-hover><yt-image><img id="short-v2"></yt-image></ytm-shorts-lockup-view-model-v2>
-          <ytd-video-preview><div id="movie_player"><video class="html5-main-video" id="active"></video></div></ytd-video-preview>
+          <ytd-video-preview><div id="movie_player">
+            <video class="html5-main-video" id="active"></video>
+            <div class="ytp-endscreen-content"><a class="ytp-videowall-still">
+              <div class="ytp-videowall-still-image" id="end-classic"></div>
+            </a></div>
+            <div class="ytp-fullscreen-grid-stills-container">
+              <a class="ytp-modern-videowall-still"><div class="ytp-modern-videowall-still-image" id="end-first"></div></a>
+              <a class="ytp-modern-videowall-still"><div class="ytp-modern-videowall-still-image" id="end-second"></div></a>
+              <a class="ytp-modern-videowall-still"><div class="ytp-modern-videowall-still-image" id="end-third"></div></a>
+            </div>
+          </div></ytd-video-preview>
           <ytd-thumbnail><ytd-moving-thumbnail-renderer><video id="moving"></video></ytd-moving-thumbnail-renderer></ytd-thumbnail>
           <yt-lockup-view-model><yt-avatar-shape><img id="avatar"></yt-avatar-shape></yt-lockup-view-model>
           <ytm-shorts-lockup-view-model-v2><yt-avatar-shape><img id="short-avatar"></yt-avatar-shape></ytm-shorts-lockup-view-model-v2>
@@ -88,6 +98,9 @@ class BrowserCssTests(unittest.TestCase):
           check('avatar inside Shorts preserved', filtered('short-avatar'), 0);
           check('community image untouched', filtered('community'), 0);
           check('end-screen channel avatar untouched', filtered('end-avatar'), 0);
+          check('classic end-screen thumbnail filtered once', filtered('end-classic'), 1);
+          const endCards = ['end-first', 'end-second', 'end-third'];
+          check('all three modern end-screen thumbnails filtered once', endCards.map(filtered), [1, 1, 1]);
           document.documentElement.dataset.ytSatShorts = 'false';
           check('Shorts toggle bypasses all filters', filtered('short'), 0);
           document.documentElement.dataset.ytSatShorts = 'true';
@@ -95,6 +108,7 @@ class BrowserCssTests(unittest.TestCase):
           check('v2 Shorts hover restores color', filtered('short-v2'), 0);
           document.documentElement.dataset.ytSatEnabled = 'false';
           check('master toggle bypasses filters', filtered('normal'), 0);
+          check('master toggle bypasses modern end-screen filters', endCards.map(filtered), [0, 0, 0]);
           document.getElementById('results').textContent = JSON.stringify(results);
           </script></body></html>'''.replace('CSS', css)
         with tempfile.TemporaryDirectory() as directory:
@@ -109,7 +123,7 @@ class BrowserCssTests(unittest.TestCase):
             match = re.search(r'<pre id="results">(.*?)</pre>', result.stdout, re.S)
             self.assertIsNotNone(match, result.stdout + result.stderr)
             checks = json.loads(unescape(match.group(1)))
-            self.assertEqual(len(checks), 11)
+            self.assertEqual(len(checks), 14)
             for check in checks:
                 with self.subTest(name=check['name']):
                     self.assertEqual(check['actual'], check['expected'])
