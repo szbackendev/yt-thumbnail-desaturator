@@ -51,8 +51,7 @@ body {
   gap: 8px;
 }
 
-.brand .icon,
-.btn-support svg {
+.brand .icon {
   color: var(--text-secondary);
   flex-shrink: 0;
 }
@@ -156,17 +155,23 @@ body {
   align-items: center;
   gap: 8px;
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
+  border: 1px solid #454852;
   border-radius: var(--radius-control);
   padding: 8px 12px;
-  color: var(--text-primary);
+  color: var(--text-secondary);
   text-decoration: none;
   font-weight: 500;
-  transition: background-color 120ms var(--ease-out);
+  transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out), color 120ms var(--ease-out);
+}
+
+.btn-support svg {
+  flex-shrink: 0;
 }
 
 .btn-support:hover {
-  background-color: var(--bg-hover);
+  background-color: #2c1c22;
+  border-color: #9a3545;
+  color: #f5b3bc;
 }
 
 /* Footer / status */
