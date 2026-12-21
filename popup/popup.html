@@ -48,11 +48,17 @@
 
       <!-- Presets -->
       <nav class="preset-group" aria-label="Быстрые пресеты">
-        <button type="button" class="preset-btn" id="txt-preset-bw" data-val="0">Ч/Б</button>
+        <div class="preset-endpoint" id="preset-min">
+          <button type="button" class="preset-btn" id="preset-min-btn" data-val="0" aria-describedby="preset-min-hint">0%</button>
+          <span class="preset-hint" id="preset-min-hint" role="tooltip" hidden>0% · Ч/Б</span>
+        </div>
         <button type="button" class="preset-btn" data-val="25">25%</button>
         <button type="button" class="preset-btn" data-val="50">50%</button>
         <button type="button" class="preset-btn" data-val="75">75%</button>
-        <button type="button" class="preset-btn" data-val="100">100%</button>
+        <div class="preset-endpoint" id="preset-max">
+          <button type="button" class="preset-btn" id="preset-max-btn" data-val="100" aria-describedby="preset-max-hint">100%</button>
+          <span class="preset-hint" id="preset-max-hint" role="tooltip" hidden>100% · Исходный цвет</span>
+        </div>
       </nav>
     </section>
 

@@ -279,6 +279,46 @@ input[type="range"]::-moz-range-thumb {
   color: var(--text-primary);
 }
 
+.preset-endpoint {
+  position: relative;
+}
+
+.preset-endpoint .preset-btn {
+  width: 100%;
+  height: 100%;
+}
+
+.preset-endpoint .preset-btn:enabled {
+  cursor: help;
+}
+
+.preset-hint {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: calc(100% + 4px);
+  inset-inline-start: 0;
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-control);
+  background-color: #2b2f38;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#preset-max-hint {
+  inset-inline: auto 0;
+}
+
+/* Keep the tooltip reachable when the pointer crosses the 4px gap. */
+.preset-hint::after {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 4px;
+  content: "";
+}
+
 /* ==========================================================================
    Hairline Divider
    ========================================================================== */
